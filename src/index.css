@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Half White + Magenta Palette */
+  --color-half-white: #faf8f9;
+  --color-half-white-card: #fefcfd;
+  --color-magenta-primary: #b0166c;
+  --color-magenta-dark: #8f1057;
+  --color-magenta-deep: #700d45;
+  --color-magenta-soft: #fceef5;
+  --color-magenta-border: #efc7dc;
+
+  /* Re-map brand utility tokens to Magenta scale for cohesive theming */
+  --color-brand-purple: #b0166c;
+  --color-brand-purple-dark: #8f1057;
+  --color-brand-purple-soft: #fceef5;
+  --color-brand-orange: #86198f;
+  --color-brand-orange-dark: #6b1172;
+  --color-brand-orange-soft: #f9eefb;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #1f1722;
+    background-color: #faf8f9;
+  }
+
+  body {
+    background-color: #faf8f9;
+    color: #1f1722;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print layout for A4 Lorry Receipt and Bill documents */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-document-sheet {
+    box-shadow: none !important;
+    border: 1px solid #1f1722 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-root-reset {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

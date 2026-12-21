@@ -1,0 +1,6 @@
+{
+  "name": "Ammaiyappa Transport LR & Billing",
+  "description": "Private internal application for Ammaiyappa Transport to generate sequential Lorry Receipts (LRs), manage consignment records, and issue GST customer bills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
